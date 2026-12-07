@@ -99,3 +99,15 @@ test("does not preserve an expired source when its inventory is healthy", () => 
   });
   assert.deepEqual(result.map(row => row.id), ["awin-new"]);
 });
+
+test("fresh offers take precedence over stale retained inventory at the catalogue limit", () => {
+  const result = mergeOfferInventory({
+    freshOffers: [offer("direct-new", "direct")],
+    oldOffers: [offer("awin-old-1"), offer("awin-old-2")],
+    sources: [{ name: "awin", state: "error", rows: [] }, { name: "direct", state: "ok", rows: [{}] }],
+    now: "2026-09-15T12:00:00.000Z",
+    maxOffers: 1
+  });
+  assert.deepEqual(result.map(row => row.id), ["direct-new"]);
+  assert.equal(result[0].isStale, false);
+});
