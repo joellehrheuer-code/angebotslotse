@@ -96,7 +96,7 @@ export function mergeOfferInventory({ freshOffers, oldOffers, sources, now = new
   }
 
   return [...merged.values()]
-    .sort((a, b) => Number(Boolean(b.isStale)) - Number(Boolean(a.isStale)) || (a.endDate ?? "9999").localeCompare(b.endDate ?? "9999"))
+    .sort((a, b) => Number(Boolean(a.isStale)) - Number(Boolean(b.isStale)) || (a.endDate ?? "9999").localeCompare(b.endDate ?? "9999"))
     .slice(0, maxOffers);
 }
 
