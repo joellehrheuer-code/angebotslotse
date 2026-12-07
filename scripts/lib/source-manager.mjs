@@ -124,6 +124,8 @@ export async function collectSources(env = process.env) {
   let webgainsMembershipError=null;
   const webgainsProgramReviews={};
   const awinProgramDetails={};
+  // Discover independent partner networks concurrently, without changing their own request order.
+  const discoverAwin = async () => {
   if(env.AWIN_PUBLISHER_ID&&env.AWIN_API_TOKEN) {
     try{awinPrograms=await runSourceWithRetry(()=>fetchAwinPrograms({publisherId:env.AWIN_PUBLISHER_ID,token:env.AWIN_API_TOKEN}));}
     catch(error){awinProgramError=String(error?.message??error).slice(0,160);}
@@ -140,6 +142,8 @@ export async function collectSources(env = process.env) {
       catch{/* KPI enrichment is optional; discovery continues without it. */}
     }
   }
+  };
+  const discoverDaisycon = async () => {
   if(env.DAISYCON_PUBLISHER_ID&&env.DAISYCON_ACCESS_TOKEN){
     try{daisyconPrograms=await runSourceWithRetry(()=>fetchDaisyconPrograms({publisherId:env.DAISYCON_PUBLISHER_ID,accessToken:env.DAISYCON_ACCESS_TOKEN}));}
     catch(error){daisyconProgramError=String(error.message).slice(0,160);}
@@ -157,6 +161,8 @@ export async function collectSources(env = process.env) {
       catch{/* Review enrichment is optional; ranking continues. */}
     }
   }
+  };
+  const discoverWebgains = async () => {
   if(env.WEBGAINS_PUBLISHER_ID&&env.WEBGAINS_ACCESS_TOKEN){
     try{
       webgainsMemberships=await runSourceWithRetry(()=>fetchWebgainsProgramMemberships({
@@ -186,6 +192,8 @@ export async function collectSources(env = process.env) {
       }catch{/* Terms enrichment is optional; discovery continues without it. */}
     }
   }
+  };
+  await Promise.all([discoverAwin(), discoverDaisycon(), discoverWebgains()]);
   const joined=(awinPrograms?.joined??[]).map(row=>({id:row.id??row.advertiserId,name:row.name??row.advertiserName})).filter(row=>row.id);
   const definitions = [
     ["awin", () => fetchAwinOffers({ publisherId: env.AWIN_PUBLISHER_ID, token: env.AWIN_API_TOKEN })],
