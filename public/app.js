@@ -317,18 +317,30 @@ updateCategoryListing();
 document.querySelectorAll("[data-slider]").forEach(slider => {
   const section = slider.closest(".deal-section, .creator-videos, .book-preview");
   const step = () => Math.max(260, slider.clientWidth * .82);
-  section?.querySelector("[data-slider-prev]")?.addEventListener("click", () => slider.scrollBy({left:-step(),behavior:"smooth"}));
-  section?.querySelector("[data-slider-next]")?.addEventListener("click", () => slider.scrollBy({left:step(),behavior:"smooth"}));
-  slider.addEventListener("keydown", event => {
-    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-      event.preventDefault(); slider.scrollBy({left:event.key === "ArrowRight" ? step() : -step(),behavior:"smooth"});
-    }
+  const scroll = direction => slider.scrollBy({left:direction*step(),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  section?.querySelector("[data-slider-prev]")?.addEventListener("click",()=>scroll(-1));
+  section?.querySelector("[data-slider-next]")?.addEventListener("click",()=>scroll(1));
+  slider.addEventListener("keydown",event=>{
+    if(event.target!==slider)return;
+    if(event.key==="ArrowRight"||event.key==="ArrowLeft"){event.preventDefault();scroll(event.key==="ArrowRight"?1:-1);}
   });
-  let dragging=false,startX=0,startScroll=0;
-  slider.addEventListener("pointerdown", event => { if (event.pointerType === "touch") return; dragging=true; startX=event.clientX; startScroll=slider.scrollLeft; slider.classList.add("dragging"); slider.setPointerCapture(event.pointerId); });
-  slider.addEventListener("pointermove", event => { if (dragging) slider.scrollLeft=startScroll-(event.clientX-startX); });
-  const stop = () => { dragging=false; slider.classList.remove("dragging"); };
-  slider.addEventListener("pointerup",stop); slider.addEventListener("pointercancel",stop);
+  let pointer=null,startX=0,startScroll=0,dragging=false,blockClick=false;
+  slider.addEventListener("pointerdown",event=>{
+    if(event.button!==0)return;
+    blockClick=false;
+    if(event.pointerType==="touch"||event.target.closest("button,input,select,textarea"))return;
+    pointer=event.pointerId;startX=event.clientX;startScroll=slider.scrollLeft;dragging=false;blockClick=false;
+  });
+  slider.addEventListener("pointermove",event=>{
+    if(event.pointerId!==pointer)return;
+    if(!dragging&&Math.abs(event.clientX-startX)>8){dragging=true;slider.classList.add("dragging");slider.setPointerCapture(event.pointerId);}
+    if(dragging){event.preventDefault();slider.scrollLeft=startScroll-(event.clientX-startX);}
+  });
+  slider.addEventListener("dragstart",event=>event.preventDefault());
+  const stop=()=>{if(dragging)blockClick=true;pointer=null;dragging=false;slider.classList.remove("dragging");};
+  slider.addEventListener("pointerup",stop);slider.addEventListener("pointercancel",stop);
+  slider.addEventListener("lostpointercapture",()=>{if(dragging)stop();});
+  slider.addEventListener("click",event=>{if(blockClick&&event.detail!==0){event.preventDefault();event.stopPropagation();blockClick=false;}},true);
 });
 
 const heroSlides=[...document.querySelectorAll("[data-hero-slide]")];
@@ -599,7 +611,7 @@ for (const card of document.querySelectorAll(".deal-card")) {
   card.setAttribute("role", "link");
   card.setAttribute("aria-label", target.getAttribute("aria-label") || "Zum Angebot");
   card.addEventListener("click", event => { if (!event.target.closest("a,button,input,select")) location.href = target.href; });
-  card.addEventListener("keydown", event => { if (event.key === "Enter") target.click(); });
+  card.addEventListener("keydown", event => { if (event.target===card && event.key === "Enter") { event.preventDefault(); target.click(); } });
 }
 
 document.querySelectorAll("[data-copy-code]").forEach(button => button.addEventListener("click", async () => {
@@ -953,7 +965,7 @@ updateWatchIndicators();
     } finally { clearTimeout(timeout); }
   };
 
-  let communityRotateTimer = 0;
+  let communityPage = 0;
   const renderCommunitySnapshot = data => {
     const visits = Math.max(0, Number(data?.visits || 0));
     const reviewCount = Math.max(0, Number(data?.reviewCount || 0));
@@ -975,7 +987,11 @@ updateWatchIndicators();
     const list = document.querySelector("[data-community-review-list]");
     if (!list) return;
     const reviews = Array.isArray(data?.reviews) ? data.reviews.filter(item => item && item.comment) : [];
-    if (communityRotateTimer) clearInterval(communityRotateTimer);
+    const controls=document.querySelector("[data-review-controls]");
+    const prev=controls?.querySelector("[data-review-prev]"),next=controls?.querySelector("[data-review-next]"),pageLabel=controls?.querySelector("[data-review-page]");
+    if(controls)controls.hidden=reviews.length<=5;
+    if(prev)prev.onclick=null;if(next)next.onclick=null;
+    communityPage=0;
 
     if (!reviews.length) {
       list.replaceChildren();
@@ -990,12 +1006,13 @@ updateWatchIndicators();
       return;
     }
 
-    let offset = 0;
+    const pageCount=Math.ceil(reviews.length/5);
     const paint = () => {
       list.replaceChildren();
-      const count = Math.min(5,reviews.length);
-      for (let i=0;i<count;i+=1) {
-        const item = reviews[(offset+i)%reviews.length];
+      if(pageLabel)pageLabel.textContent=(communityPage+1)+" / "+pageCount;
+      if(prev)prev.disabled=communityPage===0;
+      if(next)next.disabled=communityPage>=pageCount-1;
+      for (const item of reviews.slice(communityPage*5,communityPage*5+5)) {
         const card = document.createElement("article");
         card.className = "community-review-card";
         const head = document.createElement("div");
@@ -1022,9 +1039,8 @@ updateWatchIndicators();
       }
     };
     paint();
-    if (reviews.length > 5) {
-      communityRotateTimer = setInterval(() => { offset = (offset + 1) % reviews.length; paint(); }, 7000);
-    }
+    if(prev)prev.onclick=()=>{if(communityPage>0){communityPage--;paint();}};
+    if(next)next.onclick=()=>{if(communityPage<pageCount-1){communityPage++;paint();}};
   };
 
   const loadCommunity = async () => {
@@ -1099,12 +1115,12 @@ updateWatchIndicators();
   const closeReviewNudge=()=>{if(!reviewNudge)return;if(typeof reviewNudge.close==="function"&&reviewNudge.open)reviewNudge.close();else reviewNudge.removeAttribute("open");};
   const dismissReviewNudge=(days=7)=>{try{localStorage.setItem("angebotslotse-review-dismissed-until-v1",String(Date.now()+days*86400000));}catch{}closeReviewNudge();};
   const showReviewNudge=()=>{
-    if(!reviewNudge||reviewNudgeShown||reviewIsComplete()||reviewIsDismissed()||document.querySelector("[data-report-dialog][open]"))return;
+    if(!reviewNudge||reviewNudgeShown||reviewIsComplete()||reviewIsDismissed()||document.querySelector("dialog[open]"))return;
     reviewNudgeShown=true;
     if(typeof reviewNudge.showModal==="function")reviewNudge.showModal();else reviewNudge.setAttribute("open","");
   };
   setTimeout(()=>{reviewInteractionEligible=true;if(reviewInteractionCount>=3)showReviewNudge();},20000);
-  setTimeout(showReviewNudge,75000);
+  // No unsolicited review modal just because a visitor has the page open.
   document.addEventListener("click",event=>{
     const meaningful=event.target.closest('a[href*="/angebote/"],[data-watch-toggle],[data-watch-save],[data-copy-code]');
     if(!meaningful)return;
@@ -1386,4 +1402,12 @@ document.querySelectorAll(".verivox-live-widget").forEach(section=>{
  viewport?.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();set(active+1)}else if(e.key==="ArrowLeft"){e.preventDefault();set(active-1)}});
  window.addEventListener("hashchange",selectHash);
  render();selectHash();
+})();
+
+// Instagram invitation is user-initiated; no embed, tracking or automatic modal.
+(()=>{
+ const trigger=document.querySelector("[data-social-invite]"),dialog=document.querySelector("[data-social-dialog]");
+ if(!trigger||typeof dialog?.showModal!=="function")return;
+ trigger.addEventListener("click",event=>{if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;if(document.querySelector("dialog[open]"))return;event.preventDefault();dialog.showModal();});
+ dialog.addEventListener("close",()=>trigger.focus());
 })();

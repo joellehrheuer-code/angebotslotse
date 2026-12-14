@@ -18,7 +18,8 @@ test("V20 verbindet Creator-Media, Bewertungs-Nudge und Google-Identität", () =
 
   assert.match(app,/angebotslotse-review-complete-v1/);
   assert.match(app,/angebotslotse-review-dismissed-until-v1/);
-  assert.match(app,/setTimeout\(showReviewNudge,75000\)/);
+  assert.doesNotMatch(app,/setTimeout\(showReviewNudge,75000\)/);
+  assert.match(app,/reviewInteractionCount>=3/);
   assert.match(app,/data-spotify-player-load/);
   assert.match(app,/open\.spotify\.com\/embed\/artist/);
 

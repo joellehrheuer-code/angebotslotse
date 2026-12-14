@@ -24,7 +24,9 @@ test("V19 zeigt nur echte Community-Daten und moderierte Bewertungen", () => {
   assert.match(app,/kind:"visit"/);
   assert.match(app,/kind:"review"/);
   assert.match(app,/erscheint nach kurzer Prüfung/);
-  assert.match(app,/communityRotateTimer/);
+  assert.match(app,/data-review-prev/);
+  assert.match(app,/data-review-next/);
+  assert.doesNotMatch(app,/communityRotateTimer/);
 
   assert.match(css,/V19 COMMUNITY TRUST/);
   assert.match(css,/\.community-proof\{/);

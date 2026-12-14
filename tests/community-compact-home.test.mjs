@@ -11,6 +11,7 @@ test("compact community preview precedes offers without exposing full review for
  assert.match(app,/data-community-expand-form/);
  assert.match(css,/\.community-proof-compact \.community-review-list/);
  assert.match(css,/max-height:96px/);
- assert.match(app,/Math\.min\(5,reviews\.length\)/);
- assert.match(app,/reviews\.length > 5/);
+ assert.match(app,/reviews\.slice\(communityPage\*5,communityPage\*5\+5\)/);
+ assert.match(app,/controls\.hidden=reviews\.length<=5/);
+ assert.match(css,/V65: user-controlled community/);
 });
