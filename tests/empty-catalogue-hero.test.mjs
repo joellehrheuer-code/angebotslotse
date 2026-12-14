@@ -10,3 +10,12 @@ test("empty inventory hero keeps a visible H1 and verified-only messaging", () =
   assert.match(html, /href="\/angebotslotse\/vergleichen.html"/);
   assert.doesNotMatch(html, /LIVE DEAL RADAR/);
 });
+
+test("paused catalogue exposes status and useful existing navigation without placeholder deals", () => {
+  const html = renderEmptyCatalogueHero(path => "/angebotslotse" + path);
+  assert.match(html, /catalogue-paused/);
+  assert.match(html, /class="catalogue-state"/);
+  assert.match(html, /href="\/angebotslotse\/merkliste.html"/);
+  assert.match(html, /href="\/angebotslotse\/methodik.html"/);
+  assert.doesNotMatch(html, /hero-product-card|LIVE DEAL RADAR/);
+});

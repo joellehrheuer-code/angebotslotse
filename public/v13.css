@@ -6689,3 +6689,32 @@ html[data-theme="black"] .savings-transparency{background:#0c1017!important;bord
 html[data-theme="light"] .creator-social-row>a{background:#fff!important;color:#243249!important;border-color:#c0cbdb!important}
 html[data-theme="black"] .creator-social-row>a{background:#080b13!important;color:#edf2fb!important;border-color:#303c51!important}
 @media(max-width:620px){.creator-social-row{gap:5px!important}.creator-social-row>a{padding:6px 7px!important;font-size:10px!important}}
+
+/* V64: design refresh — lightweight, focus-safe motion and honest catalogue fallback. */
+.portal-hero.catalogue-paused{position:relative;isolation:isolate;overflow:hidden}
+.portal-hero.catalogue-paused .hero-redesign-copy{position:relative;z-index:1}
+.catalogue-paused .catalogue-state{display:inline-flex;align-items:center;gap:8px;width:fit-content;padding:6px 12px;border:1px solid currentColor;border-radius:999px;color:#ffdca7;font-size:12px;font-weight:700;line-height:1.5}
+.catalogue-state::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+html[data-theme="light"] .catalogue-paused .catalogue-state{color:#754500}
+.catalogue-paused .hero-redesign-copy>p{max-width:60ch}
+.catalogue-paused .catalogue-next-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;padding:0;list-style:none}
+.catalogue-next-links a{color:inherit;text-decoration:underline;text-underline-offset:4px;line-height:1.6}
+.catalogue-paused .hero-visual-brand{position:relative}
+.catalogue-paused .hero-logo-stage{background:radial-gradient(ellipse at center,rgba(209,116,185,.15),transparent 70%)}
+.portal-path-card,.category-tile,.premium-deal-card{min-width:0}
+.portal-path-card:focus-visible,.category-tile:focus-visible,.portal-hero-actions .button:focus-visible,.catalogue-next-links a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .portal-path-card,.category-tile,.portal-hero-actions .button{transition:transform 180ms ease,box-shadow 180ms ease,border-color 180ms ease}
+ .portal-path-card:hover,.category-tile:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.17)}
+ .portal-hero-actions .button:hover{transform:translateY(-2px)}
+ .portal-hero-actions .button:active{transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+ .portal-path-card,.category-tile,.portal-hero-actions .button,.catalogue-paused .hero-animate{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}
+}
+@media(max-width:620px){
+ .catalogue-paused .portal-hero-actions{display:grid!important;grid-template-columns:minmax(0,1fr)}
+ .catalogue-paused .portal-hero-actions .button{width:100%;min-height:44px;white-space:normal;text-align:center}
+ .catalogue-paused .catalogue-next-links{gap:4px 14px}
+ .catalogue-paused .catalogue-next-links a{display:inline-block;padding:8px 0}
+}
