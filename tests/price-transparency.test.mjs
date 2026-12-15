@@ -19,3 +19,8 @@ test("the honest price notice works without a price drop across display themes",
   assert.match(css,/html\[data-theme="black"\] \.savings-transparency/);
   assert.match(css,/@media\(max-width:600px\)/);
 });
+
+ test("empty catalogue does not show a misleading current-price notice",()=>{
+ const build=fs.readFileSync("scripts/build.mjs","utf8");
+ assert.match(build,/const savingsTransparencyModule=offers\.length===0 \? "" : verifiedSavingsCount===0/);
+});

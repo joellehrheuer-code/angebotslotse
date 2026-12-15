@@ -6745,3 +6745,25 @@ html[data-theme="light"] .community-social-dialog{background:#fff;color:#222a3c}
 .community-proof-compact .community-review-list>article.community-review-empty{flex:1 1 100%}
 .community-proof-compact .community-review-list p{display:block;overflow:visible;-webkit-line-clamp:unset;font-size:13px;line-height:1.55;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:620px){.community-proof-compact .community-review-list>article:nth-child(n+2){display:block}}
+
+/* V66: direct homepage routes, independent of catalogue availability. */
+.home-quick-routes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px auto 24px;width:calc(100% - 32px);max-width:1320px}
+.home-quick-routes>a{display:flex;flex-direction:column;gap:5px;min-width:0;padding:16px;border:1px solid #48546a;border-radius:14px;background:#171d29;color:#f1f4fa;text-decoration:none;overflow-wrap:anywhere}
+.home-quick-routes small{color:#c6a9c5;font-size:12px;font-weight:700}
+.home-quick-routes strong{font-size:clamp(15px,1.4vw,19px);line-height:1.3}
+.home-quick-routes span{font-size:13px;color:#c6cedd}
+html[data-theme="light"] .home-quick-routes>a{background:#fff;color:#222a3c;border-color:#c3ccd9}
+html[data-theme="light"] .home-quick-routes small{color:#75406f}
+html[data-theme="light"] .home-quick-routes span{color:#475569}
+html[data-theme="black"] .home-quick-routes>a{background:#0c1017}
+.home-quick-routes>a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.home-quick-routes>a{transition:transform 180ms ease,border-color 180ms ease}.home-quick-routes>a:hover{transform:translateY(-3px);border-color:#d58abd}}
+@media(max-width:800px){.home-quick-routes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.home-quick-routes{gap:8px;width:calc(100% - 20px)}.home-quick-routes>a{padding:12px}}
+
+/* V66: align the price notice with the central homepage content. */
+.savings-transparency{box-sizing:border-box!important;width:calc(100% - 32px)!important;max-width:1320px!important;margin:12px auto 20px!important;padding:16px 20px!important}
+.savings-transparency>div{flex:1}
+.savings-transparency strong{font-size:15px!important}
+.savings-transparency p{font-size:14px!important;max-width:100ch!important}
+@media(max-width:600px){.savings-transparency{width:calc(100% - 20px)!important;margin:10px auto 16px!important;padding:12px!important}.savings-transparency strong{font-size:14px!important}.savings-transparency p{font-size:13px!important}}
