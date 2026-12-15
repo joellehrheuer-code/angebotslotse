@@ -6767,3 +6767,17 @@ html[data-theme="black"] .home-quick-routes>a{background:#0c1017}
 .savings-transparency strong{font-size:15px!important}
 .savings-transparency p{font-size:14px!important;max-width:100ch!important}
 @media(max-width:600px){.savings-transparency{width:calc(100% - 20px)!important;margin:10px auto 16px!important;padding:12px!important}.savings-transparency strong{font-size:14px!important}.savings-transparency p{font-size:13px!important}}
+
+/* V67: compact desktop header and non-overlapping catalogue brand. */
+@media(min-width:1000px){
+  .site-header .creator-top-dock{flex-direction:row!important;flex-wrap:wrap!important;gap:12px!important;padding:5px 0!important}
+  .site-header .creator-top-dock>.creator-dock-label{flex:0 0 auto;align-self:center!important}
+  .site-header .creator-top-dock>.creator-social-row{flex:0 1 auto;width:auto!important;margin-top:0!important}
+}
+.catalogue-paused .hero-visual-brand{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important}
+.catalogue-paused .hero-logo-stage{box-sizing:border-box!important;flex:none!important;width:108px!important;height:108px!important;min-height:108px!important;padding:6px!important;overflow:hidden!important}
+.catalogue-paused .hero-logo-stage img{display:block!important;position:static!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;transform:none!important;object-fit:contain!important}
+.catalogue-paused .hero-visual-brand>strong{position:static!important;transform:none!important;line-height:1.35!important;margin:0!important}
+.catalogue-paused .hero-visual-brand>span{position:static!important;transform:none!important;font-size:12px!important;line-height:1.5!important;margin:0!important}
+html[data-theme="light"] .catalogue-paused .hero-visual-brand>strong{color:#222a3c!important}
+html[data-theme="light"] .catalogue-paused .hero-visual-brand>span{color:#475569!important}
