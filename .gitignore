@@ -8,3 +8,6 @@ data/private/
 public/account-client.js
 report/quality-backlog.json
 report/quality-loop-status.json
+
+report/local-site-browser-audit.json
+report/local-live-http-audit.json
