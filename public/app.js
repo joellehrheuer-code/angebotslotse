@@ -1352,10 +1352,15 @@ if(location.hash==="#bewertung-abgeben"){
   const input=root.querySelector("#strom-verbrauch");
   const buttons=[...root.querySelectorAll("[data-strom-personen]")];
   const estimates={1:1500,2:2500,3:3500,4:4250};
+  const cardInput=document.querySelector("#tariff-strom");
+  if(!input)return;
+  const sync=(source,target)=>{if(target)target.value=source.value;buttons.forEach(b=>b.setAttribute("aria-pressed",String(Number(source.value)===estimates[Number(b.dataset.stromPersonen)])));};
+  input.addEventListener("input",()=>sync(input,cardInput));
+  cardInput?.addEventListener("input",()=>sync(cardInput,input));
   buttons.forEach(button=>button.addEventListener("click",()=>{
     const n=Number(button.dataset.stromPersonen);
     input.value=String(estimates[n]??2500);
-    buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+    sync(input,cardInput);
   }));
 })();
 
@@ -1399,7 +1404,7 @@ document.querySelectorAll(".verivox-live-widget").forEach(section=>{
  const viewport=root.querySelector(".comparison-carousel-window");
  viewport?.addEventListener("touchstart",e=>{startX=e.touches[0]?.clientX??null},{passive:true});
  viewport?.addEventListener("touchend",e=>{if(startX===null)return;const dx=(e.changedTouches[0]?.clientX??startX)-startX;startX=null;if(Math.abs(dx)>45)set(active+(dx<0?1:-1))},{passive:true});
- viewport?.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();set(active+1)}else if(e.key==="ArrowLeft"){e.preventDefault();set(active-1)}});
+ viewport?.addEventListener("keydown",e=>{if(e.target!==viewport)return;if(e.key==="ArrowRight"){e.preventDefault();set(active+1)}else if(e.key==="ArrowLeft"){e.preventDefault();set(active-1)}});
  window.addEventListener("hashchange",selectHash);
  render();selectHash();
 })();
