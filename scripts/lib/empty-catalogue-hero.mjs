@@ -16,7 +16,7 @@ export function renderEmptyCatalogueHero(url) {
       </ul>
     </div>
     <aside class="hero-brand-panel portal-brand-panel">
-      <div class="hero-visual-status"><strong>DATENPRÜFUNG</strong><small>Keine ungeprüften Deals</small></div>
+      <div class="hero-visual-status"><strong>DATENPRÜFUNG</strong><small>Wir zeigen keine ungeprüften Deals</small></div>
       <div class="hero-visual-brand"><div class="hero-logo-stage"><img src="${url("/joel-logo.svg?v=4")}" alt="" width="320" height="320" decoding="async"></div><strong>Angebotslotse</strong><span>Joel271997 / J0JOEL · Gute Angebote. Klar eingeordnet.</span></div>
     </aside>
   </section>`;

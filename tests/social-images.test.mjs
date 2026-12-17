@@ -15,13 +15,13 @@ test("product social images are rendered and only the site fallback is rejected"
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "angebotslotse-social-"));
   t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
   for (const entry of ["scripts", "public", "data", "config.json"]) fs.cpSync(path.join(root, entry), path.join(cwd, entry), { recursive: true });
-  fs.symlinkSync(path.join(root, "node_modules"), path.join(cwd, "node_modules"), "dir");
+  fs.symlinkSync(path.join(root, "node_modules"), path.join(cwd, "node_modules"), process.platform === "win32" ? "junction" : "dir");
   const offer = {
     id: "social-image-test", slug: "official-product", source: "awin", productId: "product-1",
     title: "Official product", description: "Product image regression fixture",
     advertiser: "Test merchant", category: "technik", currentPrice: 99, currency: "EUR",
     trackingUrl: "https://merchant.example/product", destinationUrl: "https://merchant.example/product",
-    imageUrl: productImage, imageAlt: 'Product "photo"', updatedAt: "2026-09-14T00:00:00Z"
+    imageUrl: productImage, imageAlt: 'Product "photo"', updatedAt: new Date().toISOString()
   };
   fs.writeFileSync(path.join(cwd, "data/offers.json"), JSON.stringify([
     offer, { ...offer, id: "video-test", slug: "video-only", productId: "product-2", imageUrl: null, videoUrl: "https://merchant.example/video.mp4" }
