@@ -6796,3 +6796,27 @@ html[data-theme="light"] .catalogue-paused .hero-visual-brand>span{color:#475569
  html{scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom))}
  .watchlist-page{padding-bottom:calc(90px + env(safe-area-inset-bottom))!important}
 }
+
+/* V71: comparison selection before the deck; one coherent visual hierarchy. */
+.comparison-hub-page>.comparison-hub-hero-refresh{background:#151c28!important;border-radius:22px!important}
+.comparison-hub-page>.comparison-hub-hero-refresh h1{max-width:22ch!important;letter-spacing:-.035em!important}
+.comparison-hub-page>.comparison-hub-hero-refresh>p{max-width:72ch!important}
+.comparison-hub-page .comparison-hero-shortcuts{gap:10px}
+.comparison-hub-page .comparison-hero-shortcuts>a:first-child{background:#b94f10;color:white!important;border-color:#b94f10}
+.comparison-hub-page .comparison-carousel{box-sizing:border-box!important;max-width:100%;padding:clamp(16px,2.4vw,28px)!important;background:#151c28;border-radius:22px}
+.comparison-hub-page .comparison-carousel-heading{max-width:none;margin-bottom:14px}
+.comparison-hub-page .comparison-carousel-chips{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 20px!important;padding:0!important;overflow:visible!important}
+.comparison-hub-page .comparison-carousel-chips button{min-width:0;min-height:48px;white-space:normal!important;overflow-wrap:anywhere;border-radius:12px!important;font-size:13px!important;line-height:1.35}
+.comparison-hub-page .comparison-carousel-chips button[aria-pressed=true]{background:#a8440d!important;border-color:#e8a56a!important;color:white!important}
+.comparison-hub-page .comparison-carousel .comparison-service-grid{gap:0!important;transform:translateX(calc(-100% * var(--active-slide)))}
+.comparison-hub-page .comparison-carousel .comparison-service-grid>article{box-sizing:border-box!important;width:100%!important;min-width:100%!important;max-width:100%!important;flex:0 0 100%!important;min-height:0!important;padding:clamp(20px,3vw,32px)!important}
+.comparison-hub-page .comparison-service-grid>article>p{max-width:65ch}
+.comparison-hub-page .comparison-service-grid .tariff-quick-inline{max-width:560px}
+.comparison-hub-page .comparison-service-grid .comparison-service-link{max-width:560px}
+.comparison-hub-page .strom-rechner-box>span#strom-personen{font-size:14px;font-weight:750;color:#2c3038}
+.comparison-hub-page .strom-rechner-note{font-size:13px!important;line-height:1.6!important}
+.comparison-hub-page .verivox-partner-creative img[hidden]{display:none!important}
+.comparison-hub-page .verivox-partner-creative.creative-image-unavailable>a{min-height:0!important}
+html[data-theme="light"] .comparison-hub-page>.comparison-hub-hero-refresh,html[data-theme="light"] .comparison-hub-page .comparison-carousel{background:#f5f7fb!important;border-color:#cbd4e2!important}
+@media(max-width:760px){.comparison-hub-page .comparison-carousel-chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.comparison-hub-page .comparison-carousel .comparison-service-grid{transition:none!important}}

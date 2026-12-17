@@ -1416,3 +1416,10 @@ document.querySelectorAll(".verivox-live-widget").forEach(section=>{
  trigger.addEventListener("click",event=>{if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;if(document.querySelector("dialog[open]"))return;event.preventDefault();dialog.showModal();});
  dialog.addEventListener("close",()=>trigger.focus());
 })();
+
+// Preserve the partner CTA when third-party banner images cannot load.
+document.querySelectorAll(".verivox-partner-creative img").forEach(img=>{
+ const unavailable=()=>{img.hidden=true;img.closest(".verivox-partner-creative")?.classList.add("creative-image-unavailable");};
+ img.addEventListener("error",unavailable,{once:true});
+ if(img.complete&&!img.naturalWidth)unavailable();
+});
