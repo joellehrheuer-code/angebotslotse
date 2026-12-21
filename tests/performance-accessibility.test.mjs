@@ -13,7 +13,7 @@ test("Lighthouse-Fixes reduzieren Hero-Asset und benennen Creator-Links", () => 
   const home = fs.readFileSync("dist/index.html", "utf8");
   const app = fs.readFileSync("dist/app.js", "utf8");
   const css = fs.readFileSync("dist/site.css", "utf8");
-  const sourceCss = `${fs.readFileSync("public/styles.css", "utf8")}\n\n${fs.readFileSync("public/enhancements.css", "utf8")}\n\n${fs.readFileSync("public/v13.css", "utf8")}`;
+  const sourceCss = `${fs.readFileSync("public/styles.css", "utf8")}\n\n${fs.readFileSync("public/enhancements.css", "utf8")}\n\n${fs.readFileSync("public/v13.css", "utf8")}\n\n${fs.readFileSync("public/premium-storefront.css", "utf8")}`;
   const sourceApp = fs.readFileSync("public/app.js", "utf8");
   const privacy = fs.readFileSync("dist/datenschutz.html", "utf8");
   assert.doesNotMatch(home, /hero-logo-stage[^>]*>[\s\S]*?brand-hero\.jpg/);
@@ -52,7 +52,7 @@ test("Lighthouse-Fixes reduzieren Hero-Asset und benennen Creator-Links", () => 
     assert.ok(heroProductHtml.includes('src="https://'),"Real product hero must display genuine HTTPS product media");
   } else {
     assert.match(home,/Zurzeit liegen keine aktuell verifizierten Produktangebote vor/);
-    assert.match(home,/Wir zeigen keine ungeprüften Deals/);
+    assert.match(home,/Kategorieillustration · kein konkretes Angebot/);\n    assert.match(home,/Zurzeit sind keine verifizierten Produktangebote verfügbar/);\n    assert.doesNotMatch(home,/class="deal-card[^"]*"/);
   }
 });
 
