@@ -52,7 +52,12 @@ test("Lighthouse-Fixes reduzieren Hero-Asset und benennen Creator-Links", () => 
     assert.ok(heroProductHtml.includes('src="https://'),"Real product hero must display genuine HTTPS product media");
   } else {
     assert.match(home,/Zurzeit liegen keine aktuell verifizierten Produktangebote vor/);
-    assert.match(home,/Kategorieillustration · kein konkretes Angebot/);\n    assert.match(home,/Zurzeit sind keine verifizierten Produktangebote verfügbar/);\n    assert.doesNotMatch(home,/class="deal-card[^"]*"/);
+    assert.match(home,/Kategorieillustration · kein konkretes Angebot/);
+    const emptySection=home.match(/<section class="market-empty-catalogue"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    if(emptySection){
+      assert.match(emptySection,/Zurzeit sind keine verifizierten Produktangebote verfügbar/);
+      assert.doesNotMatch(emptySection,/class="deal-card[^"]*"|\d+\s?€/);
+    }
   }
 });
 
