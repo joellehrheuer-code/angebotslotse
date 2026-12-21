@@ -196,3 +196,38 @@ body.market-home .market-visual-stage img.market-hero-photo{animation:market-pho
 @media(prefers-reduced-motion:reduce){
  body.market-v64 .deal-card,body.market-v64 .deal-card img,body.market-home .partner-creative-card,body.market-home .partner-creative-card img,body.market-home .portal-hero-actions .button,body.market-home .market-hero-photo{transition:none!important;animation:none!important;transform:none!important}
 }
+
+/* Rendered-layout refinements: full-bleed illustration and tighter first fold. */
+body.market-home .premium-hero.portal-hero .hero-brand-panel.portal-brand-panel.market-visual-stage{display:block!important;position:relative!important;min-height:320px!important;padding:0!important;background:#ddd9e4!important}
+body.market-home .premium-hero.portal-hero .market-visual-stage .hero-logo-stage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;min-height:0!important;background:#ddd9e4!important}
+body.market-home .premium-hero.portal-hero .market-visual-stage img.market-hero-photo{inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;object-fit:cover!important;object-position:center 55%!important}
+@media(min-width:761px){
+ body.market-home .premium-hero.portal-hero .hero-redesign-copy{padding:clamp(23px,2.7vw,39px)!important}
+ body.market-home .premium-hero.portal-hero .hero-redesign-copy h1{font-size:clamp(35px,3.8vw,56px)!important;margin:10px 0!important}
+ body.market-home .premium-hero.portal-hero .hero-redesign-copy>p{margin-bottom:13px!important;font-size:16px!important}
+ body.market-home .portal-hero-actions{margin-top:9px!important;gap:7px!important}
+ body.market-home .portal-hero-actions .button{min-height:40px!important;padding:9px 13px!important}
+ body.market-v64 .site-header .header-row{padding-top:7px!important;padding-bottom:7px!important;min-height:56px!important}
+ body.market-v64 .site-header .creator-top-dock{min-height:0!important;padding:0!important;margin:0 auto!important}
+ body.market-v64 .site-header .commerce-type-nav{margin-top:0!important;margin-bottom:4px!important}
+ body.market-home #main-content{padding-top:16px!important}
+}
+@media(max-width:760px){
+ body.market-v64{min-width:0!important;width:100%!important;max-width:100%!important;overflow-x:clip}
+ body.market-v64 .site-header,body.market-v64 .site-header .header-row{min-width:0!important;max-width:100%!important}
+ body.market-v64 .site-header .header-row{flex-wrap:wrap!important;width:calc(100% - var(--mk-gutter)*2)!important}
+ body.market-v64 .header-utilities{flex-wrap:wrap!important;gap:5px!important;min-width:0!important;max-width:100%!important}
+ body.market-v64 .site-header .mobile-social-menu-row{flex:0 0 auto!important;min-width:0!important}
+ body.market-v64 .site-header .header-search-row{display:flex!important;width:calc(100% - var(--mk-gutter)*2)!important;max-width:none!important;min-width:0!important}
+ body.market-v64 .site-header .header-search-row .global-search-wide{display:flex!important;width:100%!important;min-width:0!important}
+ body.market-v64 .site-header .global-search-wide input[type="search"]{min-width:0!important;flex:1 1 0!important;font-size:14px!important}
+ body.market-v64 .site-header .global-search-wide .global-search-submit{flex:0 0 auto!important}
+ body.market-home #main-content{min-width:0!important;width:calc(100% - var(--mk-gutter)*2)!important;max-width:100%!important}
+ body.market-home .premium-hero.portal-hero .hero-redesign-copy{padding:18px 16px!important}
+ body.market-home .premium-hero.portal-hero .hero-redesign-copy h1{font-size:clamp(28px,7vw,40px)!important;overflow-wrap:normal!important;margin:9px 0!important}
+ body.market-home .premium-hero.portal-hero .hero-brand-panel.portal-brand-panel.market-visual-stage{min-height:190px!important;height:clamp(190px,53vw,250px)!important}
+ body.market-home .portal-hero-actions{gap:7px!important;margin-top:8px!important}
+ body.market-home .portal-hero-actions .button{min-height:41px!important;padding:8px 11px!important;max-width:100%!important}
+ body.market-home .portal-hero-actions .button.ghost{width:auto!important;flex:1 1 auto!important}
+ body.market-home .market-empty-catalogue{margin-top:14px!important}
+}
